@@ -1,16 +1,19 @@
 import "server-only";
 
 import {
-  experimental_evaluate as evaluate,
-  type Experimental_EvaluationQuestion,
-  type Experimental_EvaluationResult,
+  experimental_decide as decide,
+  type Experimental_DecisionQuestion,
+  type Experimental_DecisionResult,
+  type Experimental_DecisionState,
+  type JSONValue,
 } from "ai";
 
-export type JevState = Parameters<typeof evaluate>[0]["state"];
-export type JevQuestions = Record<string, Experimental_EvaluationQuestion>;
+/** JSON input for Jev. A top-level array is JSON data, not decision state parts. */
+export type JevState = string | { [key: string]: JSONValue } | JSONValue[];
+export type JevQuestions = Record<string, Experimental_DecisionQuestion>;
 
 export type JevResult<Q extends JevQuestions = JevQuestions> = Pick<
-  Experimental_EvaluationResult<Q>,
+  Experimental_DecisionResult<Q>,
   "answers" | "rounding"
 > & {
   model: string;
@@ -46,9 +49,9 @@ export async function evaluateJev<const Q extends JevQuestions>({
   const model = "typesafe-ai/jev";
   const startedAt = performance.now();
   const timeout = AbortSignal.timeout(30_000);
-  const result = await evaluate({
+  const result = await decide({
     model,
-    state,
+    state: toDecisionState(state),
     questions,
     maxRetries: 0,
     abortSignal: abortSignal
@@ -67,4 +70,10 @@ export async function evaluateJev<const Q extends JevQuestions>({
     },
     durationMs: Math.round(performance.now() - startedAt),
   };
+}
+
+// Since ai 7.0.133 a top-level array means ordered state parts, so wrap JSON
+// arrays in one json part. Strings and objects are already valid states.
+function toDecisionState(state: JevState): Experimental_DecisionState {
+  return Array.isArray(state) ? [{ type: "json", value: state }] : state;
 }

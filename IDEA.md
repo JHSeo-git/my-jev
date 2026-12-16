@@ -12,7 +12,7 @@ Explore TypeSafe AI's Jev through small evaluation examples, then choose a usefu
 
 ## Evaluation examples
 
-The project is API-only. Each example accepts a state at `POST /api/example/{example}` and evaluates it against predefined questions.
+The project is API-only. Each example accepts a state at `POST /api/example/{example}` and evaluates it against predefined questions. The `state` is a non-empty string, JSON object, or JSON array; an array reaches Jev as one JSON value.
 
 - `boolean`: estimate whether a customer is requesting a refund.
 - `choice`: select the department that should handle a request.
