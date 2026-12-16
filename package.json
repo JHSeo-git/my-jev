@@ -10,13 +10,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint .",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
+    "lint": "oxlint",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "bun test --preload ./tests/setup.ts ./tests",
     "examples": "bun scripts/run-examples.ts",
-    "check": "bun run lint && bun run typecheck && bun run test"
+    "check": "bun run typecheck && bun run lint && bun run test"
   },
   "dependencies": {
     "ai": "7.1.7",
@@ -31,9 +31,9 @@
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.5.2",
-    "prettier": "3.10.3",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "oxlint-tsgolint": "7.0.2009",
     "typescript": "^5"
   }
 }
